@@ -1,0 +1,3 @@
+# What the code does
+
+The code runs a tournament between bots of Starcraft. It can be configured either by command line or a xml file. The tournament can be configured to be run with each strategy against every other strategy or only between selected strategies. It can also be configured to repeat the execution of the tournament for a given number of times. As each match happens the winner and loser bot are recorded, and these results are used by some strategies in order for them to choose the next bot to be used. These strategies can either be composed by a singleton bot or by a strategy.
