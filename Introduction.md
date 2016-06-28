@@ -1,3 +1,11 @@
 # What the code does
 
-The code runs a tournament between bots of Starcraft. It can be configured either by command line or a xml file. The tournament can be configured to be run with each strategy against every other strategy or only between selected strategies. It can also be configured to repeat the execution of the tournament for a given number of times. As each match happens the winner and loser bot are recorded, and these results are used by some strategies in order for them to choose the next bot to be used. These strategies can either be composed by a singleton bot or by a strategy.
+StarcraftNash runs a tournament between strategy selection methods for StarCraft. 
+
+It can be configured either by command line or a xml file. 
+
+The tournament can be configured to run with each strategy selection method against every other or only between selected methods. It can also be configured to repeat the execution of the tournament for a given number of times (to reduce possible effects of randomness). 
+
+In each match, the strategy selection methods decide which strategy will play a game of StarCraft. The result of this game is drawn from a pool of games previously executed and recorded (to speed the tournament up). Then, the winner and loser strategies are recorded in a history by the strategy selection methods, which can be used to choose the next strategy to be used. Strategy selection methods can be as simple as always selecting the same strategy or as elaborate as you can (for example: detecting patterns in the match history to decide your next selection).
+
+So far, we use StarCraft bots as strategies, because they can play the whole game (i.e., map states to actions). The available pool of matches was built from a subset of [AIIDE 2015 Tournament](http://webdocs.cs.ualberta.ca/~cdavid/starcraftaicomp/report2015.shtml) bots. 
