@@ -21,6 +21,18 @@ In the example below, UAlbertaBot has beaten Aiur in map Fortress.
 
 ## How the pool is read
 
+When two strategy selection techniques face each other and select which strategy/bot will play a match, StarcraftNash looks into the pool of matches and returns the result of the first match between selected strategies/bots. If the same strategies/bots are selected again, the next match between them is looked up in the pool and its result is returned. StarcraftNash proceeds this way until all matches are looked up. If the same bots are selected again, then StarcraftNash prints a warning and starts over from the first match in the pool. For example, consider the simplified pool below, showing only the winner and loser of a match.
+
+```
+A B
+C D
+B A
+D C
+A B
+```
+
+If C and D are selected by some strategy selection techniques, StarcraftNash will look up at the second line of the pool and return C as the winner. If they're selected again, StarcraftNash will look up at the fourth line and return D as the winner. If they're selected yet again, StarcraftNash issues a warning and returns the result on the second line again.
+
 ## Generating the pool of matches
 
 To generate the pool of matches file, you need to run a StarCraft AI tournament. You can do it with persistent knowledge either enabled or disabled. By default, tournament manager software runs with persistent knowledge enabled. When persistent knowledge is enabled, bots write data after a match in a directory which is copied to a 'read' directory after a tournament round finishes. In next round, the bot is able to read the file and use the knowledge it gathered previously. This enables bots to learn about their opponents and improve performance by adapting to them.
@@ -29,7 +41,7 @@ While persistent knowledge is desirable for tournaments, it can interfere in Sta
 
 In order to run a StarCraft tournament with persistent knowledge disabled, you must use the manager software from the [forked project](https://github.com/andertavares/StarcraftAITournamentManager) and change the `AllowRead` flag in `server_settings.ini` to `no`.
 
-Below you can find the `server_settings.ini` in a tournament between Aiur, CruzBot, NUSBot, Skynet and Xelnaga (AIIDE 2015 version of the bots was used) in Fortress map. A 1000-round tournament using this file was used to generate `[results_demo/fortress1000.txt](https://github.com/h3ct0r/StarcraftNash/blob/master/results_demo/fortress1000.txt)`.
+Below you can find the `server_settings.ini` in a tournament between Aiur, CruzBot, NUSBot, Skynet and Xelnaga (AIIDE 2015 version of the bots was used) in Fortress map. A 1000-round tournament using this file was used to generate `results_demo/fortress1000.txt` (which is [here](https://github.com/h3ct0r/StarcraftNash/blob/master/results_demo/fortress1000.txt)).
 
 ```
 Bot  Aiur                 Protoss   dll  BWAPI_374 
