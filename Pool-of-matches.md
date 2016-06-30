@@ -20,3 +20,8 @@ A typical line looks like the following:
 In the example below, UAlbertaBot has beaten Aiur in map Fortress.
 
 ## Generating the pool of matches
+
+To generate the pool of matches file, you need to run a StarCraft AI tournament. You can do it with persistent knowledge either enabled or disabled. By default, tournament manager software runs with persistent knowledge enabled. When persistent knowledge is enabled, bots write data after a match in a directory which is copied to a 'read' directory after a tournament round finishes. In next round, the bot is able to read the file and use the knowledge it gathered previously. This enables bots to learn about their opponents and improve performance by adapting to them.
+
+While persistent knowledge is desirable for tournaments, it can interfere in StarcraftNash's results. This happens because some strategy selection methods assume that victory probabilities among strategies/bots are stationary, that is, it does not change as the strategies/bots play repeatedly. Suppose bot A consistently loses to bot B at first, but starts winning by adapting to it after a number of matches. Currently, StarcraftNash's strategy selection methods are not able to adapt to this situation, as they receive the victory probabilities as prior information which is not updated.
+
