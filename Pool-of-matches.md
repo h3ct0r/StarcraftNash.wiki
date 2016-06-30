@@ -19,9 +19,46 @@ A typical line looks like the following:
 ```
 In the example below, UAlbertaBot has beaten Aiur in map Fortress.
 
+## How the pool is read
+
 ## Generating the pool of matches
 
 To generate the pool of matches file, you need to run a StarCraft AI tournament. You can do it with persistent knowledge either enabled or disabled. By default, tournament manager software runs with persistent knowledge enabled. When persistent knowledge is enabled, bots write data after a match in a directory which is copied to a 'read' directory after a tournament round finishes. In next round, the bot is able to read the file and use the knowledge it gathered previously. This enables bots to learn about their opponents and improve performance by adapting to them.
 
-While persistent knowledge is desirable for tournaments, it can interfere in StarcraftNash's results. This happens because some strategy selection methods assume that victory probabilities among strategies/bots are stationary, that is, it does not change as the strategies/bots play repeatedly. Suppose bot A consistently loses to bot B at first, but starts winning by adapting to it after a number of matches. Currently, StarcraftNash's strategy selection methods are not able to adapt to this situation, as they receive the victory probabilities as prior information which is not updated.
+While persistent knowledge is desirable for tournaments, it can interfere in StarcraftNash's results. This happens because some strategy selection methods assume that victory probabilities among strategies/bots are stationary, that is, it does not change as the strategies/bots play repeatedly. Suppose bot A consistently loses to bot B at first, but starts winning by adapting to it after a number of matches. Currently, StarcraftNash's strategy selection methods are not able to handle to this situation, because they receive the victory probabilities as prior information which is not updated. Handling non-stationary victory probabilities among strategies is future work.
 
+In order to run a StarCraft tournament with persistent knowledge disabled, you must use the manager software from the [forked project](https://github.com/andertavares/StarcraftAITournamentManager) and change the `AllowRead` flag in `server_settings.ini` to `no`.
+
+Below you can find the `server_settings.ini` in a tournament between Aiur, CruzBot, NUSBot, Skynet and Xelnaga (AIIDE 2015 version of the bots was used) in Fortress map. A 1000-round tournament using this file was used to generate `[results_demo/fortress1000.txt](https://github.com/h3ct0r/StarcraftNash/blob/master/results_demo/fortress1000.txt)`.
+
+```
+Bot  Aiur                 Protoss   dll  BWAPI_374 
+Bot  CruzBot              Protoss   dll  BWAPI_374 
+Bot  NUSBot               Protoss   dll  BWAPI_374 
+Bot  Skynet               Protoss   dll  BWAPI_374  
+Bot  Xelnaga              Protoss   dll  BWAPI_374 
+
+Map maps/aiide/(4)Fortress.scx
+
+GamesListFile games.txt
+ResultsFile results.txt
+DetailedResults yes
+ServerPort 1337
+ClearResults ask
+ResumeTournament ask
+AllowRead no
+
+TMLocalSpeed 0
+TMFrameSkip 256
+TMGameFrameLimit 85714
+
+TMTimeout 55 320
+TMTimeout 1000 10
+TMTimeout 10000 1
+
+TMDrawBotNames         true
+TMDrawTournamentInfo   true
+TMDrawUnitInfo         true
+
+TournamentType          AllVsAll
+```
