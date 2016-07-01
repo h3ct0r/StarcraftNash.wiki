@@ -47,13 +47,13 @@ Next we show an example of which parameters are accepted by StarcraftNash.
     <shuffle-match-list value="true" />                         <!-- Boolean indicating if the list of matches will be shuffled -->
     <scorechart-file value="config/scorechart_fortress.csv" />  <!-- Output file in CSV format with the results of every repetition of matches -->
     <output-spreadsheet value="score-chart.xls" />              <!-- .xml file with outputs results -->
-    <output-intermediate value="intermediate" />                <!-- .xml file with intermediate results  -->
-    <random-seed value="1" />                                   <!-- Integer number of random seed for experiments -->
-    <repetitions value="30" />                                  <!-- Number of repetitions for the tournament/matches -->
-    <match-pool-file value="results_demo/fortress1000.txt" />   <!-- .txt file with the results -->
-    <num-matches value="1000" />                                <!-- Number of matches between a and b -->
+    <output-intermediate value="intermediate" />                <!-- directory to save intermediate results  -->
+    <random-seed value="1" />                                   <!-- Integer with random seed for experiments -->
+    <repetitions value="30" />                                  <!-- Number of tournament repetitions -->
+    <match-pool-file value="results_demo/fortress1000.txt" />   <!-- File with the pool of matches -->
+    <num-matches value="1000" />                                <!-- Number of matches between pairs of techniques -->
     <round-robin value="true" />                                <!-- Boolean to indicate whether to create a tournament with all strategies or not -->
-    <verbose value="true" />                                    <!-- Boolean that allows to prints informations about the games -->
+    <verbose value="true" />                                    <!-- Boolean that allows to print informations about the games -->
     <plot value="false" />                                      <!-- Boolean that allows to plot the results -->
 
 
