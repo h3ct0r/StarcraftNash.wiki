@@ -1,7 +1,46 @@
-##Experiment configuration (.xml)
-[under construction]    
+##Experiment configuration (.xml)  
 
-The file containing the experiment configuration is a xml file in which the parameters are equivalent to the ones passed in the command line interface. Next we show an example of such a xml configuration file and what should go in each tag:
+The file containing the experiment configuration is a xml file in which the parameters are equivalent to the ones passed in the command line interface. Plus, the configuration file allows the specification of probabilities under which strategies should be chosen under Nash Equilibrium. Configurations are enclosed under the root tag `<config>..</config>`
+
+Each part of an experiment is defined in a section (delimited by respective tags). Sections are discussed below.
+
+### Strategies
+Available strategies are defined inside `<choices>..</choices>`. Each strategy follows the standard: `<choice name="strategy-name nashprob="prob-of-selection" />` where name is a strategy present in the [pool of matches](../Pool-of-matches) and `0 < nashprob < 1` is the probability of selection of the given strategy under Nash Equilibrium. An example of the strategies section is below:
+```
+<choices>
+    <choice name="Xelnaga" nashprob = ".41975" />
+    <choice name="CruzBot" nashprob = ".28395" />
+    <choice name="NUSBot" nashprob = "0" />
+    <choice name="Aiur" nashprob = "0" />
+    <choice name="Skynet" nashprob = ".2936" />
+</choices>
+```
+
+### Strategy selection methods
+Strategy selection methods that will participate in the experiment are under `<players>..</players>`. Each method follows the standard `<player name="player_name" />` where `player_name` is an available strategy selection method. You can use built-in methods or program your own. For more information, check this [page](../Strategy-selection-techniques).
+
+An example of the strategy selection methods section is below.
+
+```
+<players>
+    <player name="nash" />
+    <player name="enash" />
+    <player name="frequentist" />
+    <player name="replyscore" />
+    <player name="egreedy" />
+    <player name="Xelnaga" />
+    <player name="Aiur" />
+    <player name="Skynet" />
+    <player name="NUSBot" />
+    <player name="CruzBot" />
+</players>
+```
+Note that some players are actually names of strategies (Xelnaga, Aiur, Skynet, NUSBot and CruzBot). This way, strategy "unique" will be instantiated and will select the given strategy every time.
+
+### Parameters
+Parameters are defined under `<parameters>..</parameters>`. Parameter structure is `<param_name value="param_value" />`
+
+Next we show an example of which parameters are accepted by StarcraftNash.
 
 	<enash-exploitation value="0.4" />                          <!-- Value of the exploitation in an e-nash strategy -->
     <egreedy-exploration value="0.2" />                         <!-- Value of the exploration in an e-greedy strategy -->
@@ -16,6 +55,50 @@ The file containing the experiment configuration is a xml file in which the para
     <round-robin value="true" />                                <!-- Boolean to indicate whether to create a tournament with all strategies or not -->
     <verbose value="true" />                                    <!-- Boolean that allows to prints informations about the games -->
     <plot value="false" />                                      <!-- Boolean that allows to plot the results -->
+
+
+### Entire file
+Below you can find an example of a complete file for experimentation with StarcraftNash
+```
+<config>
+    <choices>
+        <choice name="Xelnaga" nashprob = ".41975" />
+        <choice name="CruzBot" nashprob = ".28395" />
+        <choice name="NUSBot" nashprob = "0" />
+        <choice name="Aiur" nashprob = "0" />
+        <choice name="Skynet" nashprob = ".2936" />
+    </choices>
+
+    <players>
+        <player name="nash" />
+        <player name="enash" />
+        <player name="frequentist" />
+        <player name="replyscore" />
+        <player name="egreedy" />
+        <player name="Xelnaga" />
+        <player name="Aiur" />
+        <player name="Skynet" />
+        <player name="NUSBot" />
+        <player name="CruzBot" />
+    </players>
+
+    <parameters>
+        <enash-exploitation value="0.4" />
+        <egreedy-exploration value="0.2" />
+        <shuffle-match-list value="true" />
+        <scorechart-file value="config/scorechart_fortress.csv" />
+        <output-spreadsheet value="score-chart.xls" />
+        <output-intermediate value="intermediate" />
+        <random-seed value="1" />
+        <repetitions value="30" />
+        <match-pool-file value="results_demo/fortress1000.txt" />
+        <num-matches value="1000" />
+        <round-robin value="true" />
+        <verbose value="true" />
+        <plot value="false" />
+    </parameters>
+</config>
+```
 
 ##Scorechart file
 Some strategy selection techniques use prior knowledge in the form of a tournament score chart among strategies. The score chart is supplied in tag `scorechart-file` of [experiment configuration](#Experiment-configuration) file.
