@@ -15,3 +15,6 @@ StarcraftNash has a few strategy selection techniques already implemented. They 
 
 Note that epsilon has different meanings for epsilon_greedy and epsilon_nash: in epsilon_greedy it controls the probability of exploration whereas in epsilon_nash it controls the probability of exploitation. In command line and configuration files, both "epsilons" have different names.
 
+##Writing your own technique
+
+[under construction]
