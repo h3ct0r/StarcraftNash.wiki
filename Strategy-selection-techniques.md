@@ -17,4 +17,37 @@ Note that epsilon has different meanings for epsilon_greedy and epsilon_nash: in
 
 ##Writing your own technique
 
-[under construction]
+To add a new custom technique, you will need to follow the next few steps:
+
+1. Create a new Class on the _strategies/_ folder;
+2. Inherit from the _StrategyBase_ class;
+
+```
+from strategy_base import StrategyBase
+from config import Config
+class CoolNewMethod(StrategyBase):
+       ...
+``` 
+
+3. Set a cool name for your method, such as 'cool_new_method' on the _self.strategy_name_ variable;
+```
+self.strategy_name = 'cool_new_method'
+```
+4. Implement your own _get_next_bot_ method;
+5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
+```
+...
+import cool_new_method
+...
+
+class StrategySelector:
+
+    strategies = {
+        'cool_new_method': cool_new_method.CoolNewMethod,   # add your new strategy here
+        'nash': nash.Nash,                                  # plays nash equilibrium
+        'random_uniform': random_uniform.RandomUniform,     # plays uniformly random
+        'frequentist': frequentist.Frequentist,             # responds to most frequent choice (uses score chart)
+    }
+    ...
+```
+6. Test your new strategy!
