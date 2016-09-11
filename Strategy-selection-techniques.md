@@ -72,7 +72,7 @@ return max(scores, key=scores.get)
 ```
 You are encouraged to implement more sophisticated strategies! For instance, you can make some calculation on opponent choices too ;)   
 
-5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
+5 Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
 
         
         ...
@@ -90,4 +90,4 @@ You are encouraged to implement more sophisticated strategies! For instance, you
             ...
         
 
-6. Test your new strategy!
+6 Test your new strategy!
