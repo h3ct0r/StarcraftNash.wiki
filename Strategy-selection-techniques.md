@@ -48,14 +48,35 @@ self.history_length(): returns the number of matches played so far
 self.opponent_choice(match_index): Returns the name of opponent choice in the required match
 self.my_choice(match_index): Returns the name of your choice in the required match
 self.winner_choice(match_index): Returns the name of the choice that won the required match or None if it was a draw
-self.match_result(match_index): Returns a code for the result of the required match (DRAW = 0, VICTORY = 1 or DEFEAT = 2). You can use the constants StrategyBase.DRAW, StrategyBase.VICTORY and StrategyBase.DEFEAT for comparison
+self.match_result(match_index): Returns a code for the result of the required match (DRAW = 0, VICTORY = 1 or DEFEAT = -1). You can use the constants StrategyBase.DRAW, StrategyBase.VICTORY and StrategyBase.DEFEAT for comparison
 ```
+
+With these methods you can "traverse" the list of matches doing whathever calculations you want. For example: 
+- Repeat last choice if I won previous match, selects randomly otherwise
+```
+# by using -1 I go directly to last (most recent) match
+if self.match_result(-1) == StrategyBase.VICTORY: 
+    return self.my_choice(-1)
+else:
+    return random.choice(self.bot_list) # remember to import random!
+```
+
+- Repeat my most victorious approach:
+```
+scores = {name : 0 for name in self.bot_list} # dict will store strategy names and score
+for match in range(self.history_length()):
+    my_choice = self.my_choice(match)
+    scores[my_choice] += self.match_result(match) # victory adds one, defeat subtracts one
+
+return max(scores, key=scores.get)
+```
+You are encouraged to implement more sophisticated strategies! For instance, you can make some calculation on opponent choices too ;)   
 
 5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
 
         
         ...
-        import cool_new_method
+        import cool_new_method #you must import the python module you just wrote
         ...
         
         class StrategySelector:
@@ -64,6 +85,7 @@ self.match_result(match_index): Returns a code for the result of the required ma
                 'cool_new_method': cool_new_method.CoolNewMethod,   # add your new strategy here
                 'nash': nash.Nash,                                  # plays nash equilibrium
                 'random_uniform': random_uniform.RandomUniform,     # plays uniformly random
+                ...
             }
             ...
         
