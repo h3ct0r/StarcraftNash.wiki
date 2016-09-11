@@ -52,7 +52,8 @@ self.match_result(match_index): Returns a code for the result of the required ma
 ```
 
 With these methods you can "traverse" the list of matches doing whathever calculations you want. For example: 
-- Repeat last choice if I won previous match, selects randomly otherwise
+
+Repeat last choice if I won previous match, selects randomly otherwise
 ```
 # by using -1 I go directly to last (most recent) match
 if self.match_result(-1) == StrategyBase.VICTORY: 
@@ -61,7 +62,7 @@ else:
     return random.choice(self.bot_list) # remember to import random!
 ```
 
-- Repeat my most victorious approach:
+Repeat my most victorious approach:
 ```
 scores = {name : 0 for name in self.bot_list} # dict will store strategy names and score
 for match in range(self.history_length()):
@@ -72,7 +73,7 @@ return max(scores, key=scores.get)
 ```
 You are encouraged to implement more sophisticated strategies! For instance, you can make some calculation on opponent choices too ;)   
 
-5 Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
+5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
 
         
         ...
@@ -90,4 +91,4 @@ You are encouraged to implement more sophisticated strategies! For instance, you
             ...
         
 
-6 Test your new strategy!
+6. Test your new strategy!
