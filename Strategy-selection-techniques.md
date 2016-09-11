@@ -36,6 +36,17 @@ To add a new custom technique, you will need to follow the next few steps:
         ```
 
 4. Implement your own _get_next_bot_ method;
+
+This method must return the name of the bot that will play the next match for you. 
+
+The list of available bots is in the attribute `self.bot_list`.
+
+To perform  your strategy selection, you have access to two lists: `self.result_list` and `self.match_list`. Bot lists contain one item per match that your technique has played. The item referring to the first match is at index 0 of the list and the one referring to the last (most recent) match is in the last position. The items that each list stores are described next:
+
+- `self.match_list` is a list of tuples. Each tuple is of the form `(winner_bot,loser_bot)`. With this alone, you know which bot won, but you don't know which one you have chosen in that match. That's when  `self.match_list` comes into rescue.
+-  `self.match_list` is a list of chars. Each char is either an 'A' or a 'B'. 
+(to be continued)
+
 5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
 
         ```
