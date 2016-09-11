@@ -22,18 +22,18 @@ To add a new custom technique, you will need to follow the next few steps:
 1. Create a new Class on the _strategies/_ folder;
 2. Inherit from the _StrategyBase_ class;
 
-        ```
+        
         from strategy_base import StrategyBase
         from config import Config
         class CoolNewMethod(StrategyBase):
                ...
-        ``` 
+        
 
 3. Set a cool name for your method, such as 'cool_new_method' on the _self.strategy_name_ variable;
 
-        ```
+        
         self.strategy_name = 'cool_new_method'
-        ```
+        
 
 4. Implement your own _get_next_bot_ method;
 
@@ -41,15 +41,19 @@ This method must return the name of the bot that will play the next match for yo
 
 The list of available bots is in the attribute `self.bot_list`.
 
-To perform  your strategy selection, you have access to two lists: `self.result_list` and `self.match_list`. Bot lists contain one item per match that your technique has played. The item referring to the first match is at index 0 of the list and the one referring to the last (most recent) match is in the last position. The items that each list stores are described next:
+You have access to the history of previous matches. You can query the choices you and your opponent made, and who won each match. To do this, use the following attributes and methods (they belong to `StrategyBase` class):
 
-- `self.match_list` is a list of tuples. Each tuple is of the form `(winner_bot,loser_bot)`. With this alone, you know which bot won, but you don't know which one you have chosen in that match. That's when  `self.match_list` comes into rescue.
--  `self.match_list` is a list of chars. Each char is either an 'A' or a 'B'. 
-(to be continued)
+```
+self.history_length(): returns the number of matches played so far
+self.opponent_choice(match_index): Returns the name of opponent choice in the required match
+self.my_choice(match_index): Returns the name of your choice in the required match
+self.winner_choice(match_index): Returns the name of the choice that won the required match or None if it was a draw
+self.match_result(match_index): Returns a code for the result of the required match (DRAW = 0, VICTORY = 1 or DEFEAT = 2). You can use the constants StrategyBase.DRAW, StrategyBase.VICTORY and StrategyBase.DEFEAT for comparison
+```
 
 5. Import and add the new strategy to the list of allowed strategies on _strategy_selector.py_ using the name previously defined;
 
-        ```
+        
         ...
         import cool_new_method
         ...
@@ -62,6 +66,6 @@ To perform  your strategy selection, you have access to two lists: `self.result_
                 'random_uniform': random_uniform.RandomUniform,     # plays uniformly random
             }
             ...
-        ```
+        
 
 6. Test your new strategy!
